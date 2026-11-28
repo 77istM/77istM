@@ -14,11 +14,11 @@
 <!-- AUTO:START -->
 ### 🌥️ London (where I'm living right now)
 
-⛅ 5.3°C (feels 2.3°C) · Overcast · 💧 87% · 🍃 9.7 km/h · 🕘 00:45 GMT
+🌧️ 7.2°C (feels 4.4°C) · Light drizzle · 💧 92% · 🍃 13.0 km/h · 🕘 14:45 GMT
 
 ![Profile views](https://komarev.com/ghpvc/?username=77istM&style=flat-square&color=0e75b6)
 
-This README is auto-updated every 6 hours by GitHub Actions · Last update: 2026-11-28 00:55 GMT
+This README is auto-updated every 6 hours by GitHub Actions · Last update: 2026-11-28 14:52 GMT
 
 <!-- AUTO:END -->
 
