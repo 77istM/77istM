@@ -1,7 +1,7 @@
 # Work Stack
 
 - Java, Python, React Native, Kotlin, R
-- Qiskit, COBOL
+- Qiskit
 
 ## Projects
 
