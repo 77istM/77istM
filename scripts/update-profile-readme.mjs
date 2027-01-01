@@ -26,21 +26,45 @@ if (token) {
 async function fetchJson(url) {
   const response = await fetch(url, { headers });
   if (!response.ok) {
-    throw new Error(`GitHub API request failed for ${url}: ${response.status} ${response.statusText}`);
+    throw new Error(`API request failed for ${url}: ${response.status} ${response.statusText}`);
   }
   return response.json();
 }
 
-const user = await fetchJson(`https://api.github.com/users/${owner}`);
-const weather = await fetchJson(
-  `https://api.open-meteo.com/v1/forecast?latitude=${londonLatitude}&longitude=${londonLongitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Europe%2FLondon`
-);
+const startMarker = '<!-- AUTO:START -->';
+const endMarker = '<!-- AUTO:END -->';
+const readme = await readFile(readmePath, 'utf8');
 
-const currentWeather = weather.current || {};
-const weatherLabel = describeWeatherCode(currentWeather.weather_code);
+if (!readme.includes(startMarker) || !readme.includes(endMarker)) {
+  throw new Error('README markers were not found.');
+}
+
+const user = await fetchJson(`https://api.github.com/users/${owner}`);
 const profileViewsBadgeUrl = `https://komarev.com/ghpvc/?username=${encodeURIComponent(owner)}&style=flat-square&color=0e75b6`;
-const currentTimeLabel = formatLondonTime(weather.current?.time);
-const weatherLine = buildWeatherLine(currentWeather, weatherLabel, currentTimeLabel);
+let weatherLine;
+
+try {
+  const weather = await fetchJson(
+    `https://api.open-meteo.com/v1/forecast?latitude=${londonLatitude}&longitude=${londonLongitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Europe%2FLondon`
+  );
+  const currentWeather = weather.current || {};
+  const weatherLabel = describeWeatherCode(currentWeather.weather_code);
+  const currentTimeLabel = formatLondonTime(currentWeather.time);
+  weatherLine = buildWeatherLine(currentWeather, weatherLabel, currentTimeLabel);
+} catch (error) {
+  const previousWeatherLine = readme
+    .match(/<!-- AUTO:START -->([\s\S]*?)<!-- AUTO:END -->/)?.[1]
+    .split(/\r?\n/)
+    .find((line) => line.includes('°C (feels ') && line.includes('· 🕘 '));
+
+  if (!previousWeatherLine) {
+    throw error;
+  }
+
+  console.warn(`Weather refresh failed; keeping the last generated weather line. ${error.message}`);
+  weatherLine = previousWeatherLine;
+}
+
 const lastUpdateLabel = formatLondonDateTime(new Date());
 
 const generatedBlock = [
@@ -52,14 +76,6 @@ const generatedBlock = [
   '',
   `This README is auto-updated every 6 hours by GitHub Actions · Last update: ${lastUpdateLabel}`
 ].join('\n');
-
-const startMarker = '<!-- AUTO:START -->';
-const endMarker = '<!-- AUTO:END -->';
-const readme = await readFile(readmePath, 'utf8');
-
-if (!readme.includes(startMarker) || !readme.includes(endMarker)) {
-  throw new Error('README markers were not found.');
-}
 
 const nextReadme = readme.replace(
   new RegExp(`${escapeRegExp(startMarker)}[\\s\\S]*${escapeRegExp(endMarker)}`),
