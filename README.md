@@ -12,13 +12,13 @@
 | [Bengali alphabet tracing app](https://github.com/77istM/BengaliAlphabetTracing) | Children bengali phonix learning app on android |
 
 <!-- AUTO:START -->
-### 🌥️ London (where I'm living right now)
+### 🌥️ London 
 
-🌤️ 4.8°C (feels 0.7°C) · Clear sky · 💧 74% · 🍃 14.0 km/h · 🕘 23:00 GMT
+☁️ 4.4°C (feels 0.4°C) · Partly cloudy · 💧 73% · 🍃 13.0 km/h · 🕘 00:00 GMT
 
 ![Profile views](https://komarev.com/ghpvc/?username=77istM&style=flat-square&color=0e75b6)
 
-This README is auto-updated every 6 hours by GitHub Actions · Last update: 2026-12-31 23:00 GMT
+This README is auto-updated every 6 hours by GitHub Actions · Last update: 2027-01-01 00:08 GMT
 
 <!-- AUTO:END -->
 
