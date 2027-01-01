@@ -68,7 +68,7 @@ try {
 const lastUpdateLabel = formatLondonDateTime(new Date());
 
 const generatedBlock = [
-  '### 🌥️ London (where I\'m living right now)',
+  '### 🌥️ London ',
   '',
   weatherLine,
   '',
